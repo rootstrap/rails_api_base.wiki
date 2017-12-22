@@ -1,194 +1,7 @@
-In order to add a new kind of user to the API
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Add a new model that represents the new kind of user, for example "developer":
+In order to add a new kind of user to the API, add a new model that represents the new kind of user, for example "developer":
 
 ```
-class Searcher < ApplicationRecord
+class Developer < ApplicationRecord
   include Authenticable
   include DeviseTokenAuth::Concerns::User
 end
@@ -207,20 +20,20 @@ In routes.rb, add the devise routes to the new resource:
 In SessionController and RegistrationController change `user` per `resource_name` when requiring params, rendering info, etc.
 For example, instead of: 
 ```
-      def resource_params
-        params.require(:user).permit(:email, :password)
-      end
+def resource_params
+  params.require(:user).permit(:email, :password)
+end
 ```
 
 do 
 
 ```
-      def resource_params
-        params.require(resource_name).permit(:email, :password)
-      end
+def resource_params
+  params.require(resource_name).permit(:email, :password)
+end
 ```
 
-Create a controller per each kind of user (DeveloperApiController) that inherit from the ApiController to authenticate that kind of user or apply any callbacks to the endpoints of an specific user, for example:
+Create a controller per each kind of user (`DeveloperApiController`) that inherit from the `ApiController` to authenticate that kind of user or apply any callbacks to the endpoints of a specific user, for example:
 
 ```
 module Api
